@@ -1,0 +1,12 @@
+# Backend
+server/node_modules
+server/.env
+
+# Frontend
+client/node_modules
+client/dist
+
+# System
+.DS_Store
+Thumbs.db
+*.log

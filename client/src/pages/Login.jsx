@@ -34,7 +34,7 @@ export default function Login() {
         {/* Logo */}
         <div className="text-center mb-10">
           <p className="text-5xl mb-3">🌱</p>
-          <h1 className="text-3xl font-bold text-white">MH Journal</h1>
+          <h1 className="text-3xl font-bold text-white">Mental Health Journal</h1>
           <p className="text-slate-500 mt-2">Your private mental health space</p>
         </div>
 
