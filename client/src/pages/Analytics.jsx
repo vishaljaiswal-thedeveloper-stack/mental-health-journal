@@ -73,9 +73,9 @@ export default function Analytics() {
   }, [entries]);
 
   return (
-    <div className="max-w-5xl mx-auto p-8">
-      <h1 className="text-3xl font-bold mb-2">Mood Analytics</h1>
-      <p className="text-slate-500 mb-8">Emotional trend analysis based on your journal entries</p>
+   <div className="max-w-5xl mx-auto px-4 py-6 sm:px-6 sm:py-8">
+      <h1 className="text-2xl sm:text-3xl font-bold mb-2">Mood Analytics</h1>
+      <p className="text-slate-500 mb-6 sm:mb-8 text-sm sm:text-base">Emotional trend analysis based on your journal entries</p>
 
       {/* Weekly Insight Card */}
       {weeklyInsight && (
@@ -94,7 +94,7 @@ export default function Analytics() {
       )}
 
       {/* Range Selector */}
-      <div className="flex gap-3 mb-8">
+       <div className="flex gap-2 sm:gap-3 mb-6 sm:mb-8 flex-wrap">
         {[7, 14, 30, 90].map(d => (
           <button key={d} onClick={() => setRange(d)}
             className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all ${
@@ -113,7 +113,7 @@ export default function Analytics() {
       ) : (
         <>
           {/* Happiness Line Chart */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-6">
+          <div className="bg-slate-900 border border-slate-800 rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6">
             <div className="flex justify-between items-center mb-6">
               <div>
                 <p className="text-slate-500 text-xs uppercase tracking-widest mb-1">Happiness Over {range} Days</p>
@@ -124,7 +124,7 @@ export default function Analytics() {
                 )}
               </div>
             </div>
-            <ResponsiveContainer width="100%" height={280}>
+            <ResponsiveContainer width="100%" height={220} className="sm:!h-72">
               <LineChart data={chartData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                 <XAxis dataKey="date" stroke="#475569" tick={{ fontSize:11 }} />
@@ -143,10 +143,10 @@ export default function Analytics() {
 
           {/* Anxiety Triggers Bar Chart */}
           {triggerData.length > 0 && (
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-6">
+            <div className="bg-slate-900 border border-slate-800 rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6">
               <p className="text-slate-500 text-xs uppercase tracking-widest mb-1">Anxiety Trigger Frequency</p>
               <p className="text-white font-semibold mb-6">What's stressing you most?</p>
-              <ResponsiveContainer width="100%" height={220}>
+              <ResponsiveContainer width="100%" height={180} className="sm:!h-56">
                 <BarChart data={triggerData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                   <XAxis dataKey="name" stroke="#475569" tick={{ fontSize:10 }} />

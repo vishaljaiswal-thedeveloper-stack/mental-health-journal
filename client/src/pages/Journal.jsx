@@ -227,7 +227,7 @@ export default function Journal() {
   const canSave = title.trim() && content.trim() && mood && !loading;
 
   return (
-    <div className="max-w-5xl mx-auto p-8">
+    <div className="max-w-5xl mx-auto px-4 py-6 sm:px-6 sm:py-8">
 
       {/* Success Banner */}
       {success && (
@@ -238,8 +238,8 @@ export default function Journal() {
       )}
 
       {/* New Entry Form */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 mb-10">
-        <h2 className="text-2xl font-bold mb-6">New Entry</h2>
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 lg:p-8 mb-8 sm:mb-10">
+        <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">New Entry</h2>
 
         <input
           value={title}
@@ -306,7 +306,7 @@ export default function Journal() {
             Mood
             {nlpPreview && <span className="text-sky-600 ml-2 normal-case">(auto-suggested by NLP — you can override)</span>}
           </p>
-          <div className="flex gap-3 flex-wrap">
+          <div className="flex gap-2 sm:gap-3 flex-wrap">
             {MOODS.map(m => (
               <button
                 key={m.label}
@@ -333,11 +333,7 @@ export default function Journal() {
           </p>
         )}
 
-        <button
-          onClick={handleSave}
-          disabled={!canSave}
-          className="bg-sky-600 hover:bg-sky-700 disabled:opacity-40 disabled:cursor-not-allowed text-white px-8 py-3 rounded-xl font-semibold transition-all"
-        >
+        <button onClick={handleSave} disabled={!canSave} className="w-full sm:w-auto bg-sky-600 hover:bg-sky-700 disabled:opacity-40 disabled:cursor-not-allowed text-white px-6 sm:px-8 py-3 rounded-xl font-semibold transition-all text-sm sm:text-base">
           {loading ? 'Encrypting & Saving...' : 'Save Entry →'}
         </button>
       </div>

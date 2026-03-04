@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { login, register } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
@@ -11,7 +11,7 @@ export default function Login() {
   const [error,      setError]      = useState('');
   const [loading,    setLoading]    = useState(false);
   const { loginUser } = useAuth();
-  const navigate      = useNavigate();
+  const navigate = useNavigate();
 
   const handleSubmit = async () => {
     setError(''); setLoading(true);
@@ -28,19 +28,19 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
 
         {/* Logo */}
-        <div className="text-center mb-10">
+        <div className="text-center mb-8">
           <p className="text-5xl mb-3">🌱</p>
-          <h1 className="text-3xl font-bold text-white">Mental Health Journal</h1>
-          <p className="text-slate-500 mt-2">Your private mental health space</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white">MH Journal</h1>
+          <p className="text-slate-500 mt-2 text-sm sm:text-base">Your private mental health space</p>
         </div>
 
         {/* Card */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8">
-          <h2 className="text-xl font-bold text-white mb-6">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
+          <h2 className="text-lg sm:text-xl font-bold text-white mb-6">
             {isRegister ? 'Create an account' : 'Welcome back'}
           </h2>
 
@@ -51,46 +51,33 @@ export default function Login() {
           )}
 
           {isRegister && (
-            <input
-              value={name}
-              onChange={e => setName(e.target.value)}
+            <input value={name} onChange={e => setName(e.target.value)}
               placeholder="Your name"
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-white mb-3 outline-none focus:border-slate-600 transition-colors"
+              className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 sm:p-4 text-white mb-3 outline-none focus:border-slate-600 transition-colors text-sm sm:text-base"
             />
           )}
 
-          <input
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            placeholder="Email address"
-            type="email"
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-white mb-3 outline-none focus:border-slate-600 transition-colors"
+          <input value={email} onChange={e => setEmail(e.target.value)}
+            placeholder="Email address" type="email"
+            className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 sm:p-4 text-white mb-3 outline-none focus:border-slate-600 transition-colors text-sm sm:text-base"
           />
 
-          <input
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-            placeholder="Password (min 6 characters)"
-            type="password"
+          <input value={password} onChange={e => setPassword(e.target.value)}
+            placeholder="Password (min 6 characters)" type="password"
             onKeyDown={e => e.key === 'Enter' && handleSubmit()}
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-white mb-6 outline-none focus:border-slate-600 transition-colors"
+            className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 sm:p-4 text-white mb-5 outline-none focus:border-slate-600 transition-colors text-sm sm:text-base"
           />
 
-          <button
-            onClick={handleSubmit}
-            disabled={loading}
-            className="w-full bg-sky-600 hover:bg-sky-700 disabled:opacity-40 text-white py-3 rounded-xl font-semibold transition-all mb-4"
-          >
+          <button onClick={handleSubmit} disabled={loading}
+            className="w-full bg-sky-600 hover:bg-sky-700 disabled:opacity-40 text-white py-3 rounded-xl font-semibold transition-all mb-4 text-sm sm:text-base">
             {loading ? 'Please wait...' : isRegister ? 'Create Account →' : 'Login →'}
           </button>
 
           <p className="text-center text-slate-500 text-sm">
             {isRegister ? 'Already have an account?' : "Don't have an account?"}
             {' '}
-            <button
-              onClick={() => { setIsRegister(!isRegister); setError(''); }}
-              className="text-sky-400 hover:text-sky-300 font-semibold"
-            >
+            <button onClick={() => { setIsRegister(!isRegister); setError(''); }}
+              className="text-sky-400 hover:text-sky-300 font-semibold">
               {isRegister ? 'Login' : 'Register'}
             </button>
           </p>

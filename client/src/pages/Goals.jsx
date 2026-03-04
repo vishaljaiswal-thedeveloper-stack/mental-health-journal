@@ -92,11 +92,11 @@ export default function Goals() {
   const moodColor = recentMood > 0.3 ? '#5dc89f' : recentMood < -0.2 ? '#ef4444' : '#64b5d6';
 
   return (
-    <div className="max-w-5xl mx-auto p-8">
+    <div className="max-w-5xl mx-auto px-4 py-6 sm:px-6 sm:py-8">
       <h1 className="text-3xl font-bold mb-2">Personalized Goals</h1>
 
       {/* Mood Summary */}
-      <div className="grid grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
           <p className="text-slate-500 text-xs uppercase tracking-widest mb-1">Recent Mood</p>
           <p className="text-2xl font-bold" style={{ color: moodColor }}>{recentMood.toFixed(2)}</p>
@@ -114,7 +114,7 @@ export default function Goals() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-3 mb-8">
+      <div className="flex gap-2 sm:gap-3 mb-6 sm:mb-8 flex-wrap">
         <button onClick={() => setTab('plans')}
           className={`px-5 py-2 rounded-xl text-sm font-semibold border transition-all ${tab==='plans'?'bg-sky-600 border-sky-500 text-white':'border-slate-700 text-slate-400'}`}>
           🎯 Activity Plans
@@ -134,7 +134,7 @@ export default function Goals() {
             <p className="text-slate-500 mt-2">Your mood is already in a great place.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {plans.map((plan, pi) => {
               const boost       = plan.reduce((s,a) => s+a.boost, 0);
               const allChecked  = isPlanComplete(plan, pi);
@@ -143,7 +143,7 @@ export default function Goals() {
               return (
                 <div key={pi}
                   style={{ border:`1px solid ${isCompleted?'#166534':allChecked?'#0369a1':'#1e293b'}` }}
-                  className={`rounded-2xl p-6 transition-all ${isCompleted?'bg-green-950':'bg-slate-900'}`}>
+                  className={`rounded-xl sm:rounded-2xl p-4 sm:p-6 transition-all ${isCompleted?'bg-green-950':'bg-slate-900'}`}>
                   <div className="flex justify-between items-center mb-3">
                     <span className="text-slate-500 text-xs uppercase tracking-widest">Plan {pi+1}</span>
                     <span className="text-sky-400 text-xs font-bold">+{boost.toFixed(2)}</span>
