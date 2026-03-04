@@ -197,3 +197,122 @@ function generateRecommendations(avgScore, triggers, trend) {
 
   return recs.slice(0, 6);
 }
+// ─── Mood Prediction (Linear Regression) ──────────────────────────────────
+export function predictNextMood(entries) {
+  if (entries.length < 3) return null;
+
+  const MOOD_SCORES = {
+    Joyful: 0.95, Good: 0.65, Okay: 0.10, Low: -0.45, Difficult: -0.80
+  };
+
+  // Get last 14 entries max, sorted oldest first
+  const recent = [...entries]
+    .sort((a, b) => new Date(a.date) - new Date(b.date))
+    .slice(-14);
+
+  const points = recent.map((e, i) => ({
+    x: i,
+    y: MOOD_SCORES[e.mood] ?? 0
+  }));
+
+  const n    = points.length;
+  const sumX = points.reduce((s, p) => s + p.x, 0);
+  const sumY = points.reduce((s, p) => s + p.y, 0);
+  const sumXY = points.reduce((s, p) => s + p.x * p.y, 0);
+  const sumX2 = points.reduce((s, p) => s + p.x * p.x, 0);
+
+  const slope     = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+  const intercept = (sumY - slope * sumX) / n;
+
+  // Predict next point
+  const nextX      = n;
+  const predicted  = Math.max(-1, Math.min(1, slope * nextX + intercept));
+
+  // Map to mood label
+  const MOODS = [
+    { label:'Joyful', score:0.95 }, { label:'Good', score:0.65 },
+    { label:'Okay',   score:0.10 }, { label:'Low',  score:-0.45 },
+    { label:'Difficult', score:-0.80 },
+  ];
+
+  const mood = MOODS.reduce((best, m) =>
+    Math.abs(m.score - predicted) < Math.abs(best.score - predicted) ? m : best
+  );
+
+  // Confidence based on how consistent the trend is
+  const variance = points.reduce((s, p) => {
+    const fitted = slope * p.x + intercept;
+    return s + Math.pow(p.y - fitted, 2);
+  }, 0) / n;
+
+  const confidence = Math.max(10, Math.round((1 - Math.min(1, variance)) * 100));
+
+  return {
+    mood:       mood.label,
+    score:      parseFloat(predicted.toFixed(2)),
+    confidence,
+    trend:      slope > 0.02 ? 'rising' : slope < -0.02 ? 'falling' : 'steady',
+    slope:      parseFloat(slope.toFixed(4)),
+    dataPoints: points.length
+  };
+}
+
+// ─── Badges & Streak Rewards ───────────────────────────────────────────────
+export function calculateBadges(entries) {
+  if (!entries.length) return [];
+
+  const MOOD_SCORES = {
+    Joyful: 0.95, Good: 0.65, Okay: 0.10, Low: -0.45, Difficult: -0.80
+  };
+
+  const earned = [];
+
+  // ── Journaling streak badges
+  const days    = new Set(entries.map(e => new Date(e.date).toDateString()));
+  let streak    = 0;
+  const d       = new Date();
+  while (days.has(d.toDateString())) { streak++; d.setDate(d.getDate() - 1); }
+
+  if (streak >= 1)  earned.push({ id:'first_entry',  icon:'🌱', title:'First Step',       desc:'Wrote your first journal entry',           tier:'bronze'  });
+  if (streak >= 3)  earned.push({ id:'streak_3',     icon:'🔥', title:'3 Day Streak',      desc:'Journaled 3 days in a row',                tier:'bronze'  });
+  if (streak >= 7)  earned.push({ id:'streak_7',     icon:'⚡', title:'Week Warrior',      desc:'Journaled every day for a week',           tier:'silver'  });
+  if (streak >= 14) earned.push({ id:'streak_14',    icon:'💎', title:'Fortnight Focus',   desc:'14 consecutive days of journaling',        tier:'gold'    });
+  if (streak >= 30) earned.push({ id:'streak_30',    icon:'👑', title:'Monthly Master',    desc:'30 days straight — incredible commitment', tier:'platinum'});
+
+  // ── Volume badges
+  if (entries.length >= 1)   earned.push({ id:'entries_1',   icon:'✍️',  title:'First Words',     desc:'Created your first entry',                 tier:'bronze'  });
+  if (entries.length >= 10)  earned.push({ id:'entries_10',  icon:'📖',  title:'Storyteller',     desc:'Wrote 10 journal entries',                 tier:'bronze'  });
+  if (entries.length >= 25)  earned.push({ id:'entries_25',  icon:'📚',  title:'Dedicated Writer', desc:'25 entries logged',                       tier:'silver'  });
+  if (entries.length >= 50)  earned.push({ id:'entries_50',  icon:'🏆',  title:'Journal Champion', desc:'50 entries — you\'re committed!',         tier:'gold'    });
+  if (entries.length >= 100) earned.push({ id:'entries_100', icon:'🌟',  title:'Century Club',    desc:'100 journal entries written',              tier:'platinum'});
+
+  // ── Mood improvement badges
+  const scores  = entries.map(e => MOOD_SCORES[e.mood] ?? 0);
+  const recentAvg = scores.slice(0, 7).reduce((a,b)=>a+b,0) / Math.min(7, scores.length);
+  const olderAvg  = scores.slice(7, 14).reduce((a,b)=>a+b,0) / Math.min(7, scores.slice(7).length);
+
+  if (recentAvg > olderAvg + 0.1)
+    earned.push({ id:'improving',   icon:'📈', title:'On the Rise',      desc:'Your mood has improved over the last week',  tier:'silver' });
+  if (recentAvg >= 0.5)
+    earned.push({ id:'positivity',  icon:'☀️', title:'Positivity Pro',   desc:'Maintaining a very positive mood average',   tier:'gold'   });
+  if (scores.filter(s=>s>=0.65).length >= 5)
+    earned.push({ id:'good_streak', icon:'🌿', title:'Green Days',       desc:'5 Good or better mood entries logged',       tier:'bronze' });
+
+  // ── Self awareness badges
+  const withTriggers = entries.filter(e => (e.triggers||[]).length > 0);
+  if (withTriggers.length >= 1)
+    earned.push({ id:'aware_1',  icon:'🧠', title:'Self Aware',        desc:'Identified your first stress trigger',       tier:'bronze' });
+  if (withTriggers.length >= 5)
+    earned.push({ id:'aware_5',  icon:'🔍', title:'Pattern Finder',    desc:'Detected triggers in 5 entries',             tier:'silver' });
+  if (withTriggers.length >= 10)
+    earned.push({ id:'aware_10', icon:'🎯', title:'Trigger Expert',    desc:'10 entries with trigger detection',          tier:'gold'   });
+
+  // ── Unique moods badge
+  const uniqueMoods = new Set(entries.map(e => e.mood)).size;
+  if (uniqueMoods >= 3)
+    earned.push({ id:'explorer',   icon:'🌈', title:'Emotion Explorer',  desc:'Logged 3 different mood types',              tier:'bronze' });
+  if (uniqueMoods >= 5)
+    earned.push({ id:'full_range', icon:'🎭', title:'Full Spectrum',     desc:'Experienced and logged all 5 mood types',    tier:'silver' });
+
+  return earned;
+}

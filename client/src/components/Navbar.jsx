@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Home, BookOpen, BarChart3, Target, User, LogOut, Menu, X } from 'lucide-react';
+import { Home, BookOpen, BarChart3, Target, User, LogOut, Menu, X, ClipboardList, Trophy } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
@@ -12,12 +12,14 @@ export default function Navbar() {
   const handleLogout = () => { logoutUser(); navigate('/login'); setMenuOpen(false); };
 
   const navLinks = [
-    { to:'/',          label:'Home',      icon:<Home size={16}/> },
-    { to:'/journal',   label:'Journal',   icon:<BookOpen size={16}/> },
-    { to:'/analytics', label:'Analytics', icon:<BarChart3 size={16}/> },
-    { to:'/goals',     label:'Goals',     icon:<Target size={16}/> },
-    { to:'/profile',   label: user?.name?.split(' ')[0] || 'Profile', icon:<User size={16}/> },
-  ];
+  { to:'/',           label:'Home',       icon:<Home size={16}/>       },
+  { to:'/journal',    label:'Journal',    icon:<BookOpen size={16}/>   },
+  { to:'/analytics',  label:'Analytics',  icon:<BarChart3 size={16}/>  },
+  { to:'/goals',      label:'Goals',      icon:<Target size={16}/>     },
+  { to:'/assessment', label:'Assessment', icon:<ClipboardList size={16}/> },
+  { to:'/rewards',    label:'Rewards',    icon:<Trophy size={16}/>     },
+  { to:'/profile',    label: user?.name?.split(' ')[0] || 'Profile', icon:<User size={16}/> },
+];
 
   const isActive = (path) => location.pathname === path;
 
