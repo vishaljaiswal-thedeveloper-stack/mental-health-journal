@@ -22,17 +22,3 @@ A full-stack private mental health journaling app with AI-powered insights.
 ### Backend
 cd server
 npm install
-# Create .env with MONGO_URI, PORT, JWT_SECRET, ENCRYPTION_KEY
-npm run dev
-
-### Frontend
-cd client
-npm install
-npm run dev
-
-## Environment Variables
-Create `server/.env`:
-MONGO_URI=mongodb://localhost:27017/mentaljournal
-PORT=5000
-JWT_SECRET=your_secret_key
-ENCRYPTION_KEY=your_32_char_encryption_key
